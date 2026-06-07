@@ -2,97 +2,119 @@ import React, { useState } from 'react';
 import { EyeIcon, EyeSlashIcon } from '@heroicons/react/24/outline';
 
 const LoginForm = ({
-  username,
-  setUsername,
-  password,
-  setPassword,
-  handleLogin,
-  rememberMe,
-  setRememberMe,
-  setShowForgotPassword
+    username,
+    setUsername,
+    password,
+    setPassword,
+    handleLogin,
+    rememberMe,
+    setRememberMe,
+    setShowForgotPassword
 }) => {
-  const [showPassword, setShowPassword] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
 
-  return (
-    <div className="w-full animate-fade-in">
-      <div className="mb-8 text-center">
-        <h2 className="text-xl font-bold text-slate-800 mb-1">
-          ¡Hola de nuevo!
-        </h2>
-        <p className="text-sm text-slate-500 font-medium">
-          Accede a tu panel de control
-        </p>
-      </div>
+    return (
+        <div className="w-full animate-fade-up">
+            <div className="mb-7 text-center">
+                <h2 className="font-display text-xl font-bold text-ink mb-1 tracking-tight">
+                    Bienvenido de nuevo
+                </h2>
+                <p className="text-xs font-medium text-ink-subtle tracking-wide">
+                    Accede a tu panel de control
+                </p>
+            </div>
 
-      <form onSubmit={handleLogin} className="space-y-4">
-        <div className="space-y-1 relative">
-          <input
-            type="text"
-            id="username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            className="block w-full px-5 py-4 bg-slate-50 border border-transparent text-slate-900 rounded-2xl placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300 text-sm font-medium"
-            placeholder="Usuario del sistema"
-            required
-          />
+            <form onSubmit={handleLogin} className="space-y-3">
+                {/* Usuario */}
+                <div className="relative group">
+                    <div className="absolute inset-0 rounded-xl bg-brand-gold/5 opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                    <input
+                        type="text"
+                        id="username"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                        className="relative w-full px-4 py-3.5 bg-surface-2 border border-surface-border text-ink text-sm font-medium rounded-xl placeholder-ink-ghost focus:outline-none focus:border-brand-gold/40 focus:bg-surface-3 transition-all duration-200"
+                        placeholder="Usuario del sistema"
+                        required
+                        autoComplete="username"
+                    />
+                </div>
+
+                {/* Contraseña */}
+                <div className="relative group">
+                    <div className="absolute inset-0 rounded-xl bg-brand-gold/5 opacity-0 group-focus-within:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                    <input
+                        type={showPassword ? 'text' : 'password'}
+                        id="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="relative w-full px-4 py-3.5 pr-12 bg-surface-2 border border-surface-border text-ink text-sm font-medium rounded-xl placeholder-ink-ghost focus:outline-none focus:border-brand-gold/40 focus:bg-surface-3 transition-all duration-200"
+                        placeholder="Contraseña"
+                        required
+                        autoComplete="current-password"
+                    />
+                    <button
+                        type="button"
+                        onClick={() => setShowPassword(v => !v)}
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink-muted transition-colors p-1"
+                    >
+                        {showPassword
+                            ? <EyeSlashIcon className="w-4 h-4" />
+                            : <EyeIcon className="w-4 h-4" />
+                        }
+                    </button>
+                </div>
+
+                {/* Remember + Olvidé */}
+                <div className="flex items-center justify-between py-1">
+                    <label className="flex items-center gap-2.5 cursor-pointer select-none group">
+                        <div className="relative">
+                            <input
+                                id="remember-me"
+                                type="checkbox"
+                                checked={rememberMe}
+                                onChange={(e) => setRememberMe(e.target.checked)}
+                                className="sr-only peer"
+                            />
+                            <div className="w-4 h-4 rounded bg-surface-3 border border-surface-4 peer-checked:border-brand-gold/50 peer-checked:bg-brand-gold/10 transition-all flex items-center justify-center">
+                                {rememberMe && (
+                                    <svg className="w-2.5 h-2.5 text-brand-gold" viewBox="0 0 10 10" fill="none">
+                                        <path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                                    </svg>
+                                )}
+                            </div>
+                        </div>
+                        <span className="text-xs font-medium text-ink-subtle group-hover:text-ink-muted transition-colors">
+                            Recordar sesión
+                        </span>
+                    </label>
+
+                    <button
+                        type="button"
+                        onClick={() => setShowForgotPassword(true)}
+                        className="text-xs font-semibold text-brand-gold hover:text-brand-gold-dark transition-colors"
+                    >
+                        ¿Problemas?
+                    </button>
+                </div>
+
+                {/* Botón submit */}
+                <button
+                    type="submit"
+                    className="relative w-full overflow-hidden group/btn py-3.5 px-4 rounded-xl text-xs font-bold uppercase tracking-[0.15em] transition-all duration-300 hover:-translate-y-0.5"
+                >
+                    {/* Fondo base */}
+                    <div className="absolute inset-0 bg-surface-3 border border-brand-gold/25 rounded-xl transition-all duration-300 group-hover/btn:border-brand-gold/50" />
+                    {/* Glow hover */}
+                    <div className="absolute inset-0 bg-gold-gradient opacity-0 group-hover/btn:opacity-10 rounded-xl transition-opacity duration-300" />
+                    {/* Línea dorada top */}
+                    <div className="absolute top-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" />
+
+                    <span className="relative z-10 text-brand-gold">Ingresar</span>
+                </button>
+            </form>
         </div>
-
-        <div className="relative">
-          <input
-            type={showPassword ? 'text' : 'password'}
-            id="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="block w-full px-5 py-4 pr-12 bg-slate-50 border border-transparent text-slate-900 rounded-2xl placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300 text-sm font-medium"
-            placeholder="Contraseña"
-            required
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword(v => !v)}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
-          >
-            {showPassword
-              ? <EyeSlashIcon className="w-5 h-5" />
-              : <EyeIcon className="w-5 h-5" />
-            }
-          </button>
-        </div>
-
-        <div className="flex items-center justify-between pt-2 pb-4">
-          <div className="flex items-center">
-            <input
-              id="remember-me"
-              type="checkbox"
-              checked={rememberMe}
-              onChange={(e) => setRememberMe(e.target.checked)}
-              className="h-4 w-4 text-red-600 bg-slate-100 border-transparent rounded focus:ring-red-500 cursor-pointer transition-colors"
-            />
-            <label htmlFor="remember-me" className="ml-3 block text-sm text-slate-600 font-medium cursor-pointer select-none">
-              Recordar sesión
-            </label>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setShowForgotPassword(true)}
-            className="text-sm font-bold text-yellow-600 hover:text-yellow-500 transition-colors"
-          >
-            ¿Problemas?
-          </button>
-        </div>
-
-        <div>
-          <button
-            type="submit"
-            className="w-full flex justify-center py-4 px-4 rounded-2xl shadow-lg shadow-red-600/30 text-sm font-bold text-white bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 transform transition-all duration-300 hover:-translate-y-1 tracking-wide"
-          >
-            INGRESAR AHORA
-          </button>
-        </div>
-      </form>
-    </div>
-  );
+    );
 };
 
 export default LoginForm;

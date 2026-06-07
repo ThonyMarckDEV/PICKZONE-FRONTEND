@@ -77,9 +77,9 @@ const MainLayout = () => {
     };
 
     return (
-        <div className="min-h-screen flex overflow-hidden bg-slate-50">
+        <div className="min-h-screen flex overflow-hidden bg-surface">
 
-            {/* ── Sidebar siempre visible ── */}
+            {/* ── Sidebar ── */}
             <Sidebar
                 isCollapsed={isCollapsed}
                 setIsCollapsed={setIsCollapsed}
@@ -88,15 +88,17 @@ const MainLayout = () => {
             />
 
             {/* ── Contenido principal ── */}
-            <main className={`flex flex-col flex-1 min-w-0 w-0 h-screen overflow-hidden transition-all duration-300 ${isCollapsed ? 'md:ml-20' : 'md:ml-72'}`}>
+            <main className={`flex flex-col flex-1 min-w-0 w-0 h-screen overflow-hidden transition-all duration-300 ${isCollapsed ? 'md:ml-20' : 'md:ml-64'}`}>
 
                 {/* ── Topbar ── */}
-                <header className="flex items-center justify-between px-4 sm:px-6 h-14 bg-white border-b border-gray-100 shadow-sm sticky top-0 z-30 flex-shrink-0">
+                <header className="flex items-center justify-between px-4 sm:px-6 h-14 bg-surface-1 border-b border-surface-border sticky top-0 z-30 flex-shrink-0 shadow-luxury">
+                    {/* Línea dorada superior */}
+                    <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" />
 
                     {/* Hamburguesa móvil */}
                     <button
                         onClick={() => setIsMobileSidebarOpen(true)}
-                        className="md:hidden p-2 text-gray-500 hover:text-brand-red hover:bg-brand-red-light rounded-xl transition-all"
+                        className="md:hidden p-2 text-ink-muted hover:text-brand-gold hover:bg-surface-3 rounded-xl transition-all"
                     >
                         <Bars3Icon className="h-5 w-5" />
                     </button>
@@ -104,7 +106,7 @@ const MainLayout = () => {
                     {/* Logo centrado móvil */}
                     <div className="md:hidden absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
                         <img src={logo} alt="Logo" className="h-6 w-6 object-contain" />
-                        <span className="font-black text-brand-red text-sm uppercase tracking-tight">TALARA</span>
+                        <span className="font-display font-bold text-ink text-sm uppercase tracking-widest">PICKZONE</span>
                     </div>
 
                     {/* Spacer desktop */}
@@ -114,27 +116,30 @@ const MainLayout = () => {
                     {isAuthenticated ? (
                         <div className="flex items-center gap-3">
                             <div className="hidden sm:block text-right leading-tight">
-                                <p className="text-xs font-black text-slate-800 uppercase">{userData?.name}</p>
-                                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{userData?.role}</p>
+                                <p className="text-xs font-bold text-ink uppercase tracking-wider">{userData?.name}</p>
+                                <p className="text-[10px] font-medium text-brand-gold uppercase tracking-widest">{userData?.role}</p>
                             </div>
-                            <div className="h-8 w-8 bg-brand-red rounded-xl flex items-center justify-center text-white text-xs font-black uppercase shadow-sm">
-                                {userData?.name?.charAt(0) || 'U'}
+                            {/* Avatar con anillo dorado */}
+                            <div className="relative">
+                                <div className="absolute inset-0 rounded-xl bg-gold-gradient opacity-20 blur-sm" />
+                                <div className="relative h-8 w-8 bg-surface-3 border border-brand-gold/30 rounded-xl flex items-center justify-center text-brand-gold text-xs font-black uppercase shadow-gold-sm">
+                                    {userData?.name?.charAt(0) || 'U'}
+                                </div>
                             </div>
                         </div>
                     ) : (
-                        <div className="flex items-center gap-2">
-                            <button
-                                onClick={() => setShowModal(true)}
-                                className="bg-brand-red hover:bg-red-700 text-white text-xs font-black uppercase tracking-wider px-5 py-2 rounded-xl shadow-md transition-all hover:-translate-y-0.5"
-                            >
-                                Iniciar Sesión
-                            </button>
-                        </div>
+                        <button
+                            onClick={() => setShowModal(true)}
+                            className="relative group overflow-hidden bg-surface-3 border border-brand-gold/25 hover:border-brand-gold/50 text-brand-gold text-xs font-bold uppercase tracking-widest px-5 py-2 rounded-xl transition-all duration-300 shadow-gold-sm hover:shadow-gold-md"
+                        >
+                            <span className="relative z-10">Iniciar Sesión</span>
+                            <div className="absolute inset-0 bg-gold-gradient opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
+                        </button>
                     )}
                 </header>
 
                 {/* ── Área de contenido ── */}
-                <div className="flex-1 overflow-x-hidden overflow-y-auto bg-slate-50">
+                <div className="flex-1 overflow-x-hidden overflow-y-auto bg-surface">
                     <Outlet />
                 </div>
             </main>
@@ -142,44 +147,73 @@ const MainLayout = () => {
             {/* ── Modal Login ── */}
             {showModal && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
                     onClick={(e) => e.target === e.currentTarget && closeModal()}
                 >
-                    <div className="w-full max-w-[420px] bg-white rounded-[2rem] shadow-2xl p-8 sm:p-10 relative">
-                        <button
-                            onClick={closeModal}
-                            className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all"
-                        >
-                            <X size={18} />
-                        </button>
-                        <div className="flex flex-col items-center mb-8">
-                            <div className="h-16 w-16 bg-white rounded-2xl shadow-lg border border-gray-100 p-2 mb-4">
-                                <img src={logo} alt="Logo" className="h-full w-full object-contain" />
+                    {/* Glow de fondo */}
+                    <div className="absolute inset-0 pointer-events-none">
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-gold/5 rounded-full blur-3xl" />
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-brand-red/8 rounded-full blur-2xl" />
+                    </div>
+
+                    <div className="relative w-full max-w-[420px] animate-fade-up">
+                        {/* Borde dorado exterior */}
+                        <div className="absolute -inset-[1px] rounded-3xl bg-gradient-to-b from-brand-gold/30 via-brand-gold/10 to-transparent" />
+
+                        <div className="relative bg-surface-1 rounded-3xl shadow-luxury-lg p-8 sm:p-10">
+                            {/* Línea dorada top */}
+                            <div className="absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/50 to-transparent" />
+
+                            {/* Noise texture overlay */}
+                            <div className="absolute inset-0 rounded-3xl bg-noise opacity-100 pointer-events-none" />
+
+                            <button
+                                onClick={closeModal}
+                                className="absolute top-4 right-4 p-2 text-ink-subtle hover:text-ink-muted hover:bg-surface-3 rounded-xl transition-all z-10"
+                            >
+                                <X size={16} />
+                            </button>
+
+                            {/* Header del modal */}
+                            <div className="relative flex flex-col items-center mb-8 z-10">
+                                <div className="relative mb-4">
+                                    <div className="absolute inset-0 bg-gold-gradient opacity-20 rounded-2xl blur-md" />
+                                    <div className="relative h-16 w-16 bg-surface-2 border border-brand-gold/20 rounded-2xl p-3 shadow-gold-sm">
+                                        <img src={logo} alt="Logo" className="h-full w-full object-contain" />
+                                    </div>
+                                </div>
+                                <h1 className="font-display text-2xl font-bold text-ink tracking-tight">PickZone</h1>
+                                <p className="text-[10px] font-bold text-brand-gold tracking-[0.4em] uppercase mt-0.5">
+                                    Tu plataforma de picks
+                                </p>
                             </div>
-                            <h1 className="text-xl font-black text-slate-800 tracking-tight">Talara</h1>
-                            <p className="text-[10px] font-black text-red-500 tracking-[0.3em] uppercase">Créditos e Inversiones</p>
+
+                            <div className="relative z-10">
+                                {loading ? (
+                                    <div className="flex justify-center items-center h-48">
+                                        <LoadingScreen />
+                                    </div>
+                                ) : showForgotPassword ? (
+                                    <ForgotPasswordForm
+                                        username={usernameReset}
+                                        setUsername={setUsernameReset}
+                                        handleForgotPassword={handleForgotPassword}
+                                        setShowForgotPassword={setShowForgotPassword}
+                                    />
+                                ) : (
+                                    <LoginForm
+                                        username={username}
+                                        setUsername={setUsername}
+                                        password={password}
+                                        setPassword={setPassword}
+                                        handleLogin={handleLogin}
+                                        rememberMe={rememberMe}
+                                        setRememberMe={setRememberMe}
+                                        setShowForgotPassword={setShowForgotPassword}
+                                    />
+                                )}
+                            </div>
                         </div>
-                        {loading ? (
-                            <div className="flex justify-center items-center h-48"><LoadingScreen /></div>
-                        ) : showForgotPassword ? (
-                            <ForgotPasswordForm
-                                username={usernameReset}
-                                setUsername={setUsernameReset}
-                                handleForgotPassword={handleForgotPassword}
-                                setShowForgotPassword={setShowForgotPassword}
-                            />
-                        ) : (
-                            <LoginForm
-                                username={username}
-                                setUsername={setUsername}
-                                password={password}
-                                setPassword={setPassword}
-                                handleLogin={handleLogin}
-                                rememberMe={rememberMe}
-                                setRememberMe={setRememberMe}
-                                setShowForgotPassword={setShowForgotPassword}
-                            />
-                        )}
                     </div>
                 </div>
             )}

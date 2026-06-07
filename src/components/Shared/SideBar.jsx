@@ -13,6 +13,9 @@ import {
     Lock, SettingsIcon, ShieldCheckIcon, UserPlusIcon
 } from 'lucide-react';
 
+/* ─────────────────────────────────────────────
+   Live Clock
+───────────────────────────────────────────── */
 const LiveClock = ({ collapsed = false }) => {
     const [now, setNow] = useState(new Date());
     const timerRef = useRef(null);
@@ -28,10 +31,10 @@ const LiveClock = ({ collapsed = false }) => {
     if (collapsed) {
         return (
             <div className="flex flex-col items-center gap-0.5 mt-1">
-                <span className="text-[10px] font-black text-brand-red tabular-nums tracking-tight leading-none">
+                <span className="text-[10px] font-bold text-brand-gold tabular-nums tracking-tight leading-none">
                     {hora.slice(0, 5)}
                 </span>
-                <span className="text-[8px] font-bold text-gray-400 uppercase tracking-wide leading-none">
+                <span className="text-[8px] font-medium text-ink-subtle uppercase tracking-wide leading-none">
                     {now.toLocaleDateString('es-PE', { day: '2-digit', month: 'short' })}
                 </span>
             </div>
@@ -39,13 +42,16 @@ const LiveClock = ({ collapsed = false }) => {
     }
 
     return (
-        <div className="mt-1">
-            <p className="text-[11px] font-black text-brand-red tabular-nums tracking-tight leading-none">{hora}</p>
-            <p className="text-[9px] font-bold text-gray-400 uppercase tracking-wide leading-none mt-0.5">{fecha}</p>
+        <div className="mt-0.5">
+            <p className="text-[11px] font-bold text-brand-gold tabular-nums tracking-tight leading-none">{hora}</p>
+            <p className="text-[9px] font-medium text-ink-subtle uppercase tracking-wide leading-none mt-0.5">{fecha}</p>
         </div>
     );
 };
 
+/* ─────────────────────────────────────────────
+   Menu structure
+───────────────────────────────────────────── */
 export const MENU_GROUPS = [
     {
         groupName: 'Principal',
@@ -62,7 +68,7 @@ export const MENU_GROUPS = [
             {
                 section: 'Gestión', icon: CubeIcon,
                 subs: [
-                    { name: 'Listar Picks', link: '/picks/listar',    requiredPermission: 'pick.index'    },
+                    { name: 'Listar Picks', link: '/picks/listar',    requiredPermission: 'pick.index'     },
                     { name: 'Categorías',   link: '/picks/categorias', requiredPermission: 'pick.categoria' },
                 ],
             },
@@ -71,20 +77,23 @@ export const MENU_GROUPS = [
     {
         groupName: 'Comunidad',
         items: [
-            { section: 'Ranking',  link: '/ranking',  icon: ChartBarIcon                                     },
-            { section: 'Usuarios', link: '/usuarios', icon: UsersIcon, requiredPermission: 'usuario.index'   },
+            { section: 'Ranking',  link: '/ranking',  icon: ChartBarIcon                                    },
+            { section: 'Usuarios', link: '/usuarios', icon: UsersIcon, requiredPermission: 'usuario.index' },
         ]
     },
     {
         groupName: 'Administración',
         items: [
-            { section: 'Roles y Permisos', icon: Lock,                      link: '/rol/listar',       requiredPermission: 'rol.index'       },
-            { section: 'Auditoria',        icon: ClipboardDocumentListIcon, link: '/auditoria/listar', requiredPermission: 'auditoria.index'  },
-            { section: 'Parámetros',       icon: SettingsIcon,              link: '/parametro/listar', requiredPermission: 'parametro.index'  },
+            { section: 'Roles y Permisos', icon: Lock,                      link: '/rol/listar',       requiredPermission: 'rol.index'      },
+            { section: 'Auditoria',        icon: ClipboardDocumentListIcon, link: '/auditoria/listar', requiredPermission: 'auditoria.index' },
+            { section: 'Parámetros',       icon: SettingsIcon,              link: '/parametro/listar', requiredPermission: 'parametro.index' },
         ]
     }
 ];
 
+/* ─────────────────────────────────────────────
+   Sidebar
+───────────────────────────────────────────── */
 const Sidebar = ({ isCollapsed, setIsCollapsed, isOpen, setIsOpen }) => {
     const [openSection, setOpenSection] = useState(null);
     const [showConfirm, setShowConfirm] = useState(false);
@@ -151,61 +160,75 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, isOpen, setIsOpen }) => {
                 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
             `}</style>
 
+            {/* Overlay móvil */}
             <div
-                className={`fixed inset-0 z-40 bg-black/50 backdrop-blur-sm transition-opacity duration-300 md:hidden
+                className={`fixed inset-0 z-40 bg-black/70 backdrop-blur-sm transition-opacity duration-300 md:hidden
                     ${isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}
                 onClick={() => setIsOpen(false)}
             />
 
+            {/* Sidebar panel */}
             <div
-                className={`fixed left-0 top-0 bg-white border-r border-gray-100 shadow-sm z-40 transition-all duration-300 ease-in-out flex flex-col
+                className={`fixed left-0 top-0 z-40 flex flex-col transition-all duration-300 ease-in-out
+                    bg-surface-1 border-r border-surface-border
                     ${isOpen ? 'translate-x-0 w-64' : '-translate-x-full'}
                     ${sidebarWidth} md:translate-x-0`}
                 style={{ height: '100dvh' }}
             >
+                {/* Línea dorada lateral derecha */}
+                <div className="absolute top-0 right-0 w-[1px] h-full bg-gradient-to-b from-brand-gold/20 via-brand-gold/5 to-transparent pointer-events-none" />
+
                 {/* Botón colapsar PC */}
                 <button
                     onClick={() => setIsCollapsed(!isCollapsed)}
-                    className="hidden md:flex absolute -right-3.5 top-8 bg-white border border-gray-200 rounded-full p-1.5 shadow-md z-50 hover:bg-brand-red-light text-gray-600 hover:text-brand-red transition-all"
+                    className="hidden md:flex absolute -right-3.5 top-8 bg-surface-2 border border-surface-border rounded-full p-1.5 shadow-luxury z-50 hover:border-brand-gold/40 text-ink-subtle hover:text-brand-gold transition-all duration-200"
                 >
-                    <ChevronLeftIcon className={`w-4 h-4 transition-transform duration-300 ${isCollapsed ? 'rotate-180' : ''}`} />
+                    <ChevronLeftIcon className={`w-3.5 h-3.5 transition-transform duration-300 ${isCollapsed ? 'rotate-180' : ''}`} />
                 </button>
 
-                {/* HEADER — misma altura que el topbar (h-14) */}
-                <div className="flex items-center justify-center flex-shrink-0 border-b border-gray-100 h-14 relative bg-white">
-                    <button onClick={() => setIsOpen(false)} className="md:hidden absolute right-3 top-3 p-1.5 text-gray-400 hover:text-gray-600 rounded-lg">
+                {/* HEADER */}
+                <div className="flex items-center justify-center flex-shrink-0 border-b border-surface-border h-14 relative bg-surface-1">
+                    {/* Línea dorada bottom del header */}
+                    <div className="absolute bottom-0 left-4 right-4 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/20 to-transparent" />
+
+                    <button onClick={() => setIsOpen(false)} className="md:hidden absolute right-3 top-3 p-1.5 text-ink-subtle hover:text-ink-muted rounded-lg transition-colors">
                         <XMarkIcon className="w-5 h-5" />
                     </button>
 
+                    {/* Collapsed: solo icono */}
                     <div className={`hidden md:flex flex-col items-center gap-0.5 absolute transition-all duration-300 ${
-                        isCollapsed ? 'opacity-100 scale-100 delay-100' : 'opacity-0 scale-50 pointer-events-none'
+                        isCollapsed ? 'opacity-100 scale-100 delay-100' : 'opacity-0 scale-75 pointer-events-none'
                     }`}>
                         <img src={logo} alt="Logo" className="w-8 h-8 object-contain" />
                         <LiveClock collapsed />
                     </div>
 
-                    <div className={`flex items-center gap-2 overflow-hidden transition-all duration-300 whitespace-nowrap
+                    {/* Expanded: logo + texto */}
+                    <div className={`flex items-center gap-2.5 overflow-hidden transition-all duration-300 whitespace-nowrap
                         ${isCollapsed ? 'md:w-0 md:opacity-0' : 'w-auto opacity-100'}`}>
                         <img src={logo} alt="Logo" className="w-7 h-7 object-contain flex-shrink-0" />
                         <div className="leading-tight">
-                            <p className="font-black text-sm text-brand-red uppercase tracking-tight">TALARA</p>
-                            <p className="font-bold text-[9px] text-gray-400 uppercase tracking-widest">Créditos e Inversiones</p>
+                            <p className="font-display font-bold text-sm text-ink uppercase tracking-widest">PICKZONE</p>
+                            <p className="font-sans font-medium text-[9px] text-ink-subtle uppercase tracking-widest">Tu plataforma de picks</p>
                             <LiveClock />
                         </div>
                     </div>
                 </div>
 
                 {/* BODY */}
-                <div className="flex-1 overflow-y-auto overflow-x-hidden py-3 hide-scrollbar px-2 space-y-3">
+                <div className="flex-1 overflow-y-auto overflow-x-hidden py-4 hide-scrollbar px-2.5 space-y-4">
                     {userMenuGroups.map((group, gIndex) => (
                         <div key={gIndex}>
-                            <div className={`px-3 mb-1 text-[9px] font-black text-gray-400 uppercase tracking-widest transition-all duration-300
+                            {/* Label del grupo */}
+                            <div className={`px-2 mb-2 flex items-center gap-2 transition-all duration-300
                                 ${isCollapsed ? 'md:opacity-0 md:h-0 md:mb-0 overflow-hidden' : 'opacity-100'}`}>
-                                {group.groupName}
+                                <span className="text-[9px] font-bold text-ink-ghost uppercase tracking-[0.2em]">{group.groupName}</span>
+                                <div className="flex-1 h-[1px] bg-surface-border" />
                             </div>
 
+                            {/* Separador en modo colapsado */}
                             {isCollapsed && gIndex !== 0 && (
-                                <div className="hidden md:block border-t border-gray-100 my-2 mx-3" />
+                                <div className="hidden md:block border-t border-surface-border my-2 mx-2" />
                             )}
 
                             <div className="space-y-0.5">
@@ -213,9 +236,10 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, isOpen, setIsOpen }) => {
                                     const isActive      = isSectionActive(item);
                                     const isSubOpen     = item.subs && openSection === item.section;
                                     const IconComponent = item.icon || CubeIcon;
-                                    const base     = "flex items-center flex-nowrap w-full px-3 py-2 rounded-xl transition-all duration-200 relative";
-                                    const active   = "bg-brand-red text-white shadow-sm shadow-brand-red/20";
-                                    const inactive = "text-gray-600 hover:bg-brand-red-light hover:text-brand-red";
+
+                                    const base     = "flex items-center flex-nowrap w-full px-3 py-2.5 rounded-xl transition-all duration-200 relative group/item";
+                                    const active   = "bg-surface-3 text-ink shadow-inner-sm";
+                                    const inactive = "text-ink-subtle hover:text-ink hover:bg-surface-2";
 
                                     return (
                                         <div key={idx}>
@@ -223,37 +247,46 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, isOpen, setIsOpen }) => {
                                                 <>
                                                     <button
                                                         onClick={() => handleSectionClick(item.section)}
-                                                        className={`${base} ${isActive && isCollapsed ? 'bg-brand-red-light text-brand-red' : (isActive ? active : inactive)}`}
+                                                        className={`${base} ${isActive ? active : inactive}`}
                                                         title={isCollapsed ? item.section : ''}
                                                     >
-                                                        <IconComponent className="h-4 w-4 flex-shrink-0 min-w-[16px]" />
-                                                        <span className={`font-medium text-sm whitespace-nowrap overflow-hidden transition-all duration-300
+                                                        {/* Indicador activo */}
+                                                        {isActive && (
+                                                            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[2px] h-4 bg-brand-gold rounded-full" />
+                                                        )}
+                                                        <IconComponent className={`h-4 w-4 flex-shrink-0 min-w-[16px] transition-colors ${isActive ? 'text-brand-gold' : ''}`} />
+                                                        <span className={`font-sans font-medium text-[13px] whitespace-nowrap overflow-hidden transition-all duration-300
                                                             ${isCollapsed ? 'md:w-0 md:opacity-0 md:ml-0' : 'md:w-auto md:opacity-100 ml-3'}`}>
                                                             {item.section}
                                                         </span>
-                                                        <ChevronDownIcon className={`ml-auto h-3 w-3 transition-transform duration-300 flex-shrink-0
+                                                        <ChevronDownIcon className={`ml-auto h-3 w-3 transition-transform duration-300 flex-shrink-0 text-ink-subtle
                                                             ${isSubOpen ? 'rotate-180' : ''}
                                                             ${isCollapsed ? 'md:hidden' : ''}`}
                                                         />
                                                     </button>
+                                                    {/* Submenú */}
                                                     <div className={`overflow-hidden transition-all duration-300 ease-in-out
                                                         ${isSubOpen ? 'max-h-60 opacity-100 mt-0.5' : 'max-h-0 opacity-0'}
                                                         ${isCollapsed ? 'md:hidden' : ''}`}>
-                                                        <ul className="ml-3 pl-3 border-l-2 border-brand-red/20 space-y-0.5 py-1">
-                                                            {item.subs.map((sub, sIdx) => (
-                                                                <li key={sIdx}>
-                                                                    <Link
-                                                                        to={sub.link}
-                                                                        onClick={() => setIsOpen(false)}
-                                                                        className={`block py-1.5 px-3 rounded-lg text-xs font-medium transition-all truncate
-                                                                            ${location.pathname.startsWith(sub.link)
-                                                                                ? 'text-brand-red bg-brand-red-light font-black'
-                                                                                : 'text-gray-500 hover:text-brand-red hover:bg-brand-red-light'}`}
-                                                                    >
-                                                                        {sub.name}
-                                                                    </Link>
-                                                                </li>
-                                                            ))}
+                                                        <ul className="ml-4 pl-3 border-l border-surface-border space-y-0.5 py-1">
+                                                            {item.subs.map((sub, sIdx) => {
+                                                                const subActive = location.pathname.startsWith(sub.link);
+                                                                return (
+                                                                    <li key={sIdx}>
+                                                                        <Link
+                                                                            to={sub.link}
+                                                                            onClick={() => setIsOpen(false)}
+                                                                            className={`flex items-center gap-2 py-2 px-3 rounded-lg text-[12px] font-medium transition-all
+                                                                                ${subActive
+                                                                                    ? 'text-brand-gold bg-surface-3 font-semibold'
+                                                                                    : 'text-ink-subtle hover:text-ink hover:bg-surface-2'}`}
+                                                                        >
+                                                                            {subActive && <div className="w-1 h-1 rounded-full bg-brand-gold flex-shrink-0" />}
+                                                                            {sub.name}
+                                                                        </Link>
+                                                                    </li>
+                                                                );
+                                                            })}
                                                         </ul>
                                                     </div>
                                                 </>
@@ -264,8 +297,11 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, isOpen, setIsOpen }) => {
                                                     className={`${base} ${isActive ? active : inactive}`}
                                                     title={isCollapsed ? item.section : ''}
                                                 >
-                                                    <IconComponent className="h-4 w-4 flex-shrink-0 min-w-[16px]" />
-                                                    <span className={`font-medium text-sm whitespace-nowrap overflow-hidden transition-all duration-300
+                                                    {isActive && (
+                                                        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-[2px] h-4 bg-brand-gold rounded-full" />
+                                                    )}
+                                                    <IconComponent className={`h-4 w-4 flex-shrink-0 min-w-[16px] transition-colors ${isActive ? 'text-brand-gold' : ''}`} />
+                                                    <span className={`font-sans font-medium text-[13px] whitespace-nowrap overflow-hidden transition-all duration-300
                                                         ${isCollapsed ? 'md:w-0 md:opacity-0 md:ml-0' : 'md:w-auto md:opacity-100 ml-3'}`}>
                                                         {item.section}
                                                     </span>
@@ -279,17 +315,18 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, isOpen, setIsOpen }) => {
                     ))}
                 </div>
 
-                {/* FOOTER — solo logueado */}
+                {/* FOOTER */}
                 {isAuthenticated && (
-                    <div className="p-3 border-t border-gray-100 flex-shrink-0 bg-white">
+                    <div className="p-3 border-t border-surface-border flex-shrink-0 bg-surface-1">
+                        <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/10 to-transparent" />
                         <button
                             onClick={() => setShowConfirm(true)}
-                            className={`flex items-center w-full px-3 py-2 rounded-xl text-gray-500 hover:bg-red-50 hover:text-brand-red transition-all duration-200 ${isCollapsed ? 'md:justify-center' : ''}`}
+                            className={`flex items-center w-full px-3 py-2.5 rounded-xl text-ink-subtle hover:bg-surface-3 hover:text-brand-red transition-all duration-200 group/logout ${isCollapsed ? 'md:justify-center' : ''}`}
                         >
-                            <ArrowRightOnRectangleIcon className="h-4 w-4 flex-shrink-0 min-w-[16px]" />
-                            <span className={`whitespace-nowrap overflow-hidden transition-all duration-300 font-medium text-sm
+                            <ArrowRightOnRectangleIcon className="h-4 w-4 flex-shrink-0 min-w-[16px] transition-colors group-hover/logout:text-brand-red" />
+                            <span className={`whitespace-nowrap overflow-hidden transition-all duration-300 font-sans font-medium text-[13px]
                                 ${isCollapsed ? 'md:w-0 md:opacity-0 md:ml-0' : 'md:w-auto md:opacity-100 ml-3'}`}>
-                                Salir
+                                Cerrar sesión
                             </span>
                         </button>
                     </div>
