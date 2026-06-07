@@ -25,6 +25,7 @@ import ProtectedRoute from 'utilities/ProtectedRoutes/ProtectedRoute';
 
 // Context
 import { AuthProvider } from 'context/AuthContext';
+import { ThemeProvider } from 'context/ThemeContext';
 
 function AppContent() {
     return (
@@ -52,11 +53,13 @@ function AppContent() {
 
 function App() {
     return (
-        <AuthProvider>
-            <Router>
-                <AppContent />
-            </Router>
-        </AuthProvider>
+        <ThemeProvider>
+            <AuthProvider>
+                <Router>
+                    <AppContent />
+                </Router>
+            </AuthProvider>
+        </ThemeProvider>
     );
 }
 
