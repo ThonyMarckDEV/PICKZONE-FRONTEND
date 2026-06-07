@@ -107,12 +107,6 @@ const MainLayout = () => {
                         <Bars3Icon className="h-5 w-5" />
                     </button>
 
-                    {/* Logo centrado móvil */}
-                    <div className="md:hidden absolute left-1/2 -translate-x-1/2 flex items-center gap-2">
-                        <img src={logo} alt="Logo" className="h-6 w-6 object-contain" />
-                        <span className="font-display font-bold text-light-ink dark:text-ink text-sm uppercase tracking-widest">PICKZONE</span>
-                    </div>
-
                     <div className="hidden md:block" />
 
                     {/* Derecha: toggle + user */}
@@ -176,8 +170,8 @@ const MainLayout = () => {
 
                             <div className="relative flex flex-col items-center mb-8 z-10">
                                 <div className="relative mb-4">
-                                    <div className="absolute inset-0 bg-gold-gradient opacity-20 rounded-2xl blur-md" />
-                                    <div className="relative h-16 w-16 bg-light-surface-2 dark:bg-surface-2 border border-brand-gold/20 rounded-2xl p-3 shadow-gold-sm">
+                                    <div className="absolute inset-0 bg-gold-gradient opacity-20 rounded-3xl blur-xl" />
+                                    <div className="relative h-24 w-24 bg-light-surface-2 dark:bg-surface-2 border border-brand-gold/20 rounded-3xl p-4 shadow-gold-md">
                                         <img src={logo} alt="Logo" className="h-full w-full object-contain" />
                                     </div>
                                 </div>

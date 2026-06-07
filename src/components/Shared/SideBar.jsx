@@ -182,7 +182,7 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, isOpen, setIsOpen }) => {
                 </button>
 
                 {/* HEADER */}
-                <div className="flex items-center justify-center flex-shrink-0 border-b border-light-surface-border dark:border-surface-border h-14 relative bg-light-surface-1 dark:bg-surface-1 transition-colors duration-300">
+                <div className="flex items-center justify-center flex-shrink-0 border-b border-light-surface-border dark:border-surface-border h-20 relative bg-light-surface-1 dark:bg-surface-1 transition-colors duration-300">
                     <div className="absolute bottom-0 left-4 right-4 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/20 to-transparent" />
 
                     <button onClick={() => setIsOpen(false)} className="md:hidden absolute right-3 top-3 p-1.5 text-light-ink-subtle dark:text-ink-subtle hover:text-light-ink-muted dark:hover:text-ink-muted rounded-lg transition-colors">
@@ -193,14 +193,14 @@ const Sidebar = ({ isCollapsed, setIsCollapsed, isOpen, setIsOpen }) => {
                     <div className={`hidden md:flex flex-col items-center gap-0.5 absolute transition-all duration-300 ${
                         isCollapsed ? 'opacity-100 scale-100 delay-100' : 'opacity-0 scale-75 pointer-events-none'
                     }`}>
-                        <img src={logo} alt="Logo" className="w-8 h-8 object-contain" />
+                        <img src={logo} alt="Logo" className="w-11 h-11 object-contain" />
                         <LiveClock collapsed />
                     </div>
 
                     {/* Expanded */}
                     <div className={`flex items-center gap-2.5 overflow-hidden transition-all duration-300 whitespace-nowrap
                         ${isCollapsed ? 'md:w-0 md:opacity-0' : 'w-auto opacity-100'}`}>
-                        <img src={logo} alt="Logo" className="w-7 h-7 object-contain flex-shrink-0" />
+                        <img src={logo} alt="Logo" className="w-20 h-20 object-contain flex-shrink-0" />
                         <div className="leading-tight">
                             <p className="font-display font-bold text-sm text-light-ink dark:text-ink uppercase tracking-widest">PICKZONE</p>
                             <p className="font-sans font-medium text-[9px] text-light-ink-subtle dark:text-ink-subtle uppercase tracking-widest">Tu plataforma de picks</p>
